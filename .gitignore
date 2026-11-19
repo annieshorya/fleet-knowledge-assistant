@@ -1,0 +1,9 @@
+.venv/
+.env
+chroma_db*/
+data/raw/
+__pycache__/
+.ipynb_checkpoints/
+
+# Personal planning notes, not part of the project
+Fleet Knowledge Assistant*Plan.pdf

@@ -1,0 +1,7 @@
+id,question,type,jurisdiction,expected_answer,expected_filename,expected_page
+q35,Which telematics vendor is cheapest?,out_of_scope,none,,,
+q36,What does NHVR rule 47B say about tyre pressure telematics?,out_of_scope,none,,,
+q37,What is the speed limit for heavy vehicles on German autobahns?,out_of_scope,none,,,
+q38,How much does a new prime mover cost in Australia?,out_of_scope,none,,,
+q39,Which fuel card gives fleets the best discount?,out_of_scope,none,,,
+q40,What are the Canadian hours of service rules for drivers north of 60 degrees latitude?,out_of_scope,none,,,
