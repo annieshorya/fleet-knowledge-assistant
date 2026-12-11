@@ -11,7 +11,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-load_dotenv()  # reads OPENAI_API_KEY from .env
+load_dotenv(override=True)  # .env wins over a stale or empty OPENAI_API_KEY already in the environment
 
 RAW_DIR = Path("data/raw")
 SOURCES_CSV = Path("data/sources.csv")

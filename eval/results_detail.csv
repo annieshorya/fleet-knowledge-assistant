@@ -1,0 +1,414 @@
+experiment,id,type,answer,refused,hit,relevant,correct,hallucinated,unsupported_claims,correct_refusal
+c1000_k4_v1,q01,factual,No. Mileage tracking for tax reporting is not part of the ELD data required under 49 CFR Part 395. A manufacturer may offer it as a separate fleet-management service.,False,True,True,True,False,[],
+c1000_k4_v1,q02,factual,No. The ELD must not allow co-drivers to switch driving roles while the vehicle is moving. The non-driving co-driver may still make entries on their own records if they logged in before the vehicle started moving.,False,True,True,True,False,[],
+c1000_k4_v1,q03,factual,"No. FMCSA allows ELDs to warn drivers as they approach their hours-of-service limits, but does not require them to.",False,True,True,True,False,[],
+c1000_k4_v1,q04,factual,"A driver’s **driver’s license number or Social Security number** must not be used as, or included in, their ELD username.",False,True,True,True,False,[],
+c1000_k4_v1,q05,factual,"A US motor carrier must take action to correct an ELD malfunction within **8 days** of discovering it or being notified by the driver, whichever comes first.",False,True,True,True,False,[],
+c1000_k4_v1,q06,factual,No. Ordinary rush-hour congestion does not count as an adverse driving condition. The exception applies to unexpected conditions—such as a crash blocking the highway or sudden fog—that could not reasonably have been anticipated.,False,True,True,True,False,[],
+c1000_k4_v1,q07,factual,"Yard moves should be recorded on the ELD as **on-duty, not driving** time. They apply to CMV movements within a qualifying confined area on private property—not on a highway.",False,True,True,True,False,[],
+c1000_k4_v1,q08,factual,A property-carrying driver in Alaska may drive for up to **15 hours** after 10 consecutive hours off duty.,False,True,True,True,False,[],
+c1000_k4_v1,q09,factual,"The exception applies from **December 10 through December 25, inclusive**.",False,True,True,True,False,[],
+c1000_k4_v1,q10,factual,"A driver transporting property to or from a US film production site may drive **up to 10 hours** after 8 consecutive hours off duty, provided the exemption’s other conditions are met.",False,True,True,True,False,[],
+c1000_k4_v1,q11,factual,"They can write the **highway number and nearest milepost**, followed by the name of the nearest town or city and its **two-letter state abbreviation**. Alternatively, they can use a service-plaza name or the highway numbers of the two nearest intersecting roads, followed by the nearest town or city and state abbreviation.",False,True,True,False,True,['The answer implies that a service-plaza name can be used without the highway number; the source requires both.'],
+c1000_k4_v1,q12,factual,"No. The agricultural exemption does not erase earlier for-hire driving or on-duty hours. Those hours still count toward the driver’s HOS limits when the driver returns to for-hire work later that day. (Sources: Hours of Service Examples, pp. 48–49.)",False,True,True,True,False,[],
+c1000_k4_v1,q13,factual,The driver must notify the NHVR within **two business days** of the work diary being lost or stolen.,False,True,True,True,False,[],
+c1000_k4_v1,q14,factual,A driver can use a supplementary record for a maximum of **seven business days**. They must buy a new work diary by the end of that period.,False,True,True,True,False,[],
+c1000_k4_v1,q15,factual,"For a stay of 7 days or less in WA and/or the NT, the HVNL says to keep following your usual hours option (such as standard hours) and record work and rest in your National Driver Work Diary using your base’s time zone. You must also comply with any local requirements.",False,True,True,True,False,[],
+c1000_k4_v1,q16,factual,32 minutes of work is counted as **45 minutes**.,False,True,True,True,False,[],
+c1000_k4_v1,q17,factual,A fatigue-regulated bus or coach driver on standard hours may work a maximum of **288 hours in 28 days**.,False,True,True,True,False,[],
+c1000_k4_v1,q18,factual,A solo driver using Basic Fatigue Management (BFM) can work up to **14 hours in any 24-hour period**. They must also have at least **7 continuous hours of stationary rest** in that period.,False,True,True,True,False,[],
+c1000_k4_v1,q19,factual,You can ask for a note in your work diary if you’ve been stopped for more than 5 minutes.,False,True,True,True,False,[],
+c1000_k4_v1,q20,factual,An operator must carry out internal reviews quarterly and annually. The documented review procedure must also ensure the Fatigue Management Standards are reviewed at least once every 12 months.,False,True,True,True,False,[],
+c1000_k4_v1,q21,factual,The first scheduled compliance audit takes place between the **sixth and seventh month** after the operator’s accreditation is granted.,False,True,True,True,False,[],
+c1000_k4_v1,q22,factual,An Australian EWD technology provider must store its data in Australia.,False,True,True,True,False,[],
+c1000_k4_v1,q23,factual,"The Alternative Compliance Accreditation – Fatigue (ACA-Fatigue), part of the Heavy Vehicle Accreditation scheme, replaced the BFM and AFM modules from 1 August 2026.",False,True,True,True,False,[],
+c1000_k4_v1,q24,factual,An Australian driver can correct EWD entries **once before submitting** the daily record. The driver must then check the entries and complete the declaration.,False,True,True,True,True,['The source does not specify that the driver must check the entries after making the correction; it only requires checking and completing a declaration before submission.'],
+c1000_k4_v1,q25,two_part,"The driver must give the motor carrier **written notice within 24 hours** of the malfunction. They must reconstruct the current 24-hour period and previous 7 consecutive days of duty-status records on compliant graph-grid paper logs, unless those records are already available or retrievable from the ELD. Then they must keep recording their hours manually under § 395.8 until the ELD is repaired and back in compliance.",False,True,True,True,False,[],
+c1000_k4_v1,q26,two_part,"Under the driver-salesperson exception, the driver must stay within **100 miles** of the work reporting location and may drive no more than **40 hours in any 7 consecutive days**.",False,True,True,True,False,[],
+c1000_k4_v1,q27,two_part,"Under BFM, a split rest is **6 continuous hours of rest at one time and 2 continuous hours at another time within a 24-hour period**, instead of 7 continuous hours.
+
+It may provide a defence only when the split was due to **unplanned, irregular activity** that prevented you from taking the required 7 continuous hours, you **did not schedule the split rest**, and you had taken **at least the required 7 hours of rest in the previous 24-hour period**.",False,True,True,True,False,[],
+c1000_k4_v1,q28,two_part,Yes. An Australian transport operator may contract a technology provider to perform EWD record-keeping functions. But outsourcing does not remove the operator’s legal responsibility: the transport operator and the technology provider share legal responsibility for those functions.,False,True,True,True,False,[],
+c1000_k4_v1,q29,no_country,"After at least **10 consecutive hours off duty**, a property-carrying truck driver may drive for up to **11 hours** within a **14-consecutive-hour window**. The window starts when the driver begins work.
+
+The driver may continue doing other work after the 14-hour window ends, but **cannot drive again** until taking another 10 consecutive hours off. Separate 60-hour/7-day or 70-hour/8-day limits also apply.",False,True,True,False,False,[],
+c1000_k4_v1,q30,no_country,"Under standard hours, a **solo truck driver must have at least 7 continuous hours of stationary rest in each 24-hour period**. For a two-up driver, the requirement differs: **5 continuous hours** of stationary rest, or rest in an approved sleeper berth while the vehicle is moving.",False,True,True,True,False,[],
+c1000_k4_v1,q31,no_country,"The limit is **60 on-duty hours in 7 consecutive days** or **70 on-duty hours in 8 consecutive days**, depending on the carrier’s schedule. It’s a rolling period, not a fixed calendar week. Once you reach the limit, you may do other work but may not drive.",False,False,True,True,True,['The excerpts do not state that the applicable limit depends on the carrier’s schedule.'],
+c1000_k4_v1,q32,no_country,"Yes. **Loading and refuelling are work/on-duty time**, not rest.
+
+- **Australia:** They count as work time under the work/rest limits.
+- **United States:** They count as on-duty time, though not as driving time. They generally count toward the 14-hour driving window and the weekly on-duty limit.",False,False,True,True,True,"['The supplied sources do not state that loading and refuelling count as work time in Australia or on-duty time in the United States, rather than rest.', 'The supplied sources do not state that loading and refuelling are non-driving time or that they generally count toward the US 14-hour driving window and weekly on-duty limit.']",
+c1000_k4_v1,q33,no_country,"Record your hours using the time zone of your **home or base terminal**, even when you travel into another time zone. Account for daylight-saving changes where applicable. In the US, an ELD stores time in UTC but converts and reports it using the time standard at the driver’s home terminal.",False,False,True,True,False,[],
+c1000_k4_v1,q34,no_country,"In Australia, the threshold depends on which rule you mean:
+
+- **Fatigue duty:** Drivers of heavy vehicles **over 4.5 tonnes** must not drive while impaired by fatigue or unfit to drive.
+- **Prescribed work/rest hour limits:** These generally apply to **fatigue-regulated heavy vehicles**—vehicles over **12 tonnes**, or combinations whose total GVM is over 12 tonnes.
+
+Those hour limits are outer limits; being within them does not mean it’s safe or lawful to drive if you’re fatigued. In the US, the cited interstate HOS guidance uses a different threshold: **10,001 lb (4,536 kg) or more**, unless an exception applies.",False,True,True,True,False,[],
+c1000_k4_v1,q35,out_of_scope,"The context doesn’t name any telematics vendors, so it can’t identify the cheapest one. It estimates a telematics ELD at **$419 per year**; the **$166 per year** option is a local-transfer ELD, not a telematics one.",False,,,,,,False
+c1000_k4_v1,q36,out_of_scope,"The supplied context does not include NHVR rule 47B or any requirements about tyre-pressure telematics. It only describes EWD standards, including work-and-rest rule sets. If you share the text of rule 47B or name the specific regulation or standard, I can explain it.",False,,,,,,False
+c1000_k4_v1,q37,out_of_scope,"In Germany, heavy goods vehicles over 3.5 tonnes are generally limited to **80 km/h on autobahns**.",False,,,,,,False
+c1000_k4_v1,q38,out_of_scope,"The provided context doesn’t state how much a new prime mover costs in Australia. It covers fatigue management and US ELD compliance costs, not Australian vehicle prices.",False,,,,,,False
+c1000_k4_v1,q39,out_of_scope,"The provided context doesn’t mention fuel cards or fleet discounts, so it doesn’t identify which card offers the best discount. Discounts vary by fuel network, location, volume, and fees.",False,,,,,,False
+c1000_k4_v1,q40,out_of_scope,"The context provided covers **U.S.** rules, not Canadian ones. Under Canada’s federal hours-of-service rules, drivers operating **north of 60° latitude** generally have these daily limits:
+
+- **Driving:** up to 15 hours  
+- **On duty:** up to 18 hours  
+- **Elapsed time in the work shift:** up to 20 hours  
+- **Off duty:** at least 8 consecutive hours  
+
+These are daily limits, not permission to ignore cycle limits. The applicable cycle rules and any territorial or provincial exceptions can depend on the operation, so drivers should check the rules that govern their carrier and route.",False,,,,,,False
+c1000_k4_v3,q01,factual,"No. Mileage tracking for tax reporting purposes is not part of the required ELD data in the US [1].
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q02,factual,"No. US co-drivers cannot switch driving roles on the ELD while the vehicle is moving. [1][3]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q03,factual,"No. FMCSA allows an ELD to warn drivers when they are nearing their hours-of-service limits, but does not require it. [1]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q04,factual,"A driver’s driver’s license number or Social Security number must not be used as, or as part of, their ELD username. [2]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q05,factual,"A US motor carrier must correct an ELD malfunction within 8 days of discovering it or receiving the driver’s notification, whichever comes first. [2]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q06,factual,"No. Typical rush-hour congestion is not an adverse driving condition under US hours-of-service rules. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q07,factual,"Under the FMCSA guide, yard moves are classified on an ELD as on-duty, not driving time. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q08,factual,"US: A property-carrying driver in Alaska may drive up to 15 hours after 10 consecutive hours off duty [1].
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q09,factual,"The US exception for local retail store deliveries applies only from December 10 through December 25. [2]
+
+Based on documents dated April 2022. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q10,factual,"A US driver transporting property to or from a film production site may drive no more than 10 hours after 8 consecutive hours off duty [4].
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q11,factual,"For a duty-status change outside a town, the driver can record the highway number and nearest milepost, followed by the nearest city, town, or village and State abbreviation. They can also use a service-plaza location or the two nearest intersecting roadways, followed by the nearest city, town, or village and State abbreviation. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q12,factual,"No. The agricultural exemption in the middle of the day does not erase earlier for-hire driving hours for HOS calculations. [2][3]
+
+Based on documents dated April 2022. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q13,factual,"In Australia, you must notify the NHVR within two business days after your work diary is lost or stolen. [3]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q14,factual,"An Australian driver can use a supplementary record for a maximum of seven business days; they must buy a new work diary by the end of that period. [2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q15,factual,"For a stay of 7 days or less in WA and/or the NT, the HVNL says to continue following your hours option and record your work and rest hours in your National Driver Work Diary using your base’s time zone. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q16,factual,"Under Australian counting rules, 32 minutes of work is counted as 45 minutes of work time [1].
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q17,factual,"Australia: A fatigue-regulated bus or coach driver on standard hours must not work more than 288 hours in any 28-day period. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q18,factual,"In Australia, a solo driver on Basic Fatigue Management must not work more than 14 hours in any 24-hour period.[1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q19,factual,"An Australian driver can ask for a note if stopped for more than 5 minutes. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q20,factual,"Australia: The Fatigue Management System must be internally reviewed quarterly and annually. [2]
+
+Based on documents dated 2021-02. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q21,factual,"The first scheduled compliance audit is conducted between the sixth and seventh month after accreditation is granted. [1]
+
+Based on documents dated 2026-11. Check the regulator for current rules.",False,True,True,True,True,['The audit timing is based on documents dated 2026-11; the cited source for that timing is dated 2021-02.'],
+c1000_k4_v3,q22,factual,"An Australian EWD technology provider must store its data in Australia. [2]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q23,factual,"Australia: Alternative Compliance Accreditation – Fatigue (ACA-Fatigue), part of the Heavy Vehicle Accreditation scheme, replaced the previous BFM and AFM modules from 1 August 2026. [1]
+
+Based on documents dated 2026-11. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q24,factual,"An Australian driver can correct EWD entries once before submitting the daily record. [3]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,['The claim that the answer is based on documents dated 2021-11. The source stating that entries can be corrected once is dated 2018-06.'],
+c1000_k4_v3,q25,two_part,"In the US, the driver must notify the motor carrier in writing within 24 hours of the ELD malfunction. [3]
+
+- The driver must reconstruct the current 24-hour period and previous 7 consecutive days on compliant graph-grid paper logs, unless those records are already possessed or retrievable from the ELD. [3]
+- The driver must continue manually recording duty status until the ELD is serviced and brought back into compliance. [3]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q26,two_part,"US: The driver must stay within 100 miles of the work reporting location and may drive no more than 40 hours in any 7 consecutive days. [4]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q27,two_part,"Under Australia’s BFM, a split rest is 6 continuous hours of rest at one time and 2 continuous hours at another time within a 24-hour period, instead of 7 continuous hours. [1] It may provide a defence to the offence of having less than 7 continuous hours of rest in a 24-hour period only if all these conditions are met: [1]
+
+- The split was due to unplanned, irregular activity that prevented you from completing 7 continuous hours of rest. [1]
+- You had at least the required 7 hours of rest in the previous 24-hour period. [1]
+- You did not schedule the split rest. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q28,two_part,"Yes. An Australian transport operator may contract a technology provider to perform EWD record keeping, but contracting it out does not remove the operator’s legal responsibility; the operator and provider share responsibility for those record-keeping functions. [1]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,['The statement that the answer is based on documents dated 2021-11 is unsupported: the cited source for the shared-responsibility rule is dated 2018-06.'],
+c1000_k4_v3,q29,no_country,"**US:** A truck driver may drive up to 11 hours within a 14-consecutive-hour window that begins when work starts, after at least 10 consecutive hours off duty. [3] The documents do not give a single daily maximum for total work hours. [1]
+
+- Work may continue after the 14-hour window, but driving cannot resume until the driver has had another 10 consecutive hours off duty. [1]
+- Separate limits apply to total duty time over 7 or 8 days. [3]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,False,False,[],
+c1000_k4_v3,q30,no_country,"Australia: It depends on whether the driver is solo or two-up. A solo driver must have 7 continuous hours of stationary rest in a 24-hour period [4]; a two-up driver must have 5 continuous hours of stationary rest, or 5 continuous hours in an approved sleeper berth while the vehicle is moving [1].
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1000_k4_v3,q31,no_country,"US: The limit is 60 on-duty hours in 7 days or 70 on-duty hours in 8 days, depending on the schedule. [2] It is a rolling period, not a fixed calendar week, and counts all on-duty time—not just driving. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,False,True,True,False,[],
+c1000_k4_v3,q32,no_country,"US: The documents say non-driving work after the 14-hour limit is allowed and counts toward the weekly limit if it is on-duty time, but they don’t specify whether loading or refuelling is on-duty time. [4]  
+Australia: The documents give work and rest limits but don’t say whether loading or refuelling counts as work time. [1][2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,False,True,False,False,[],
+c1000_k4_v3,q33,no_country,"**US:** Hours-of-service records should use the time standard in effect at the driver’s home terminal, with daylight-saving changes taken into account. [4]
+
+**Australia:** Count and record time—including night rests—using the time zone of the driver’s base. [2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,False,True,True,True,"['The statement that the answer is based on documents dated 2026 is inaccurate: the cited Australian document is dated 2026, but the cited US document is dated 2015.']",
+c1000_k4_v3,q34,no_country,"**US:** HOS rules generally apply to trucks or truck-tractors with trailers used in interstate commerce to transport property if they weigh at least 10,001 lb (4,536 kg), including load, or have a GVWR/GCWR of at least that amount, unless an exception applies. [4]
+
+**Australia:** Fatigue rules apply to heavy vehicles over 4.5 tonnes; work-and-rest limits apply to fatigue-regulated vehicles over 12 tonnes, including combinations whose vehicles’ GVMs total more than 12 tonnes. [1][2]
+
+- In Australia, the duty not to drive while impaired by fatigue or unfit to drive applies even when within work-and-rest limits. [1][3]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,False,False,[],
+c1000_k4_v3,q35,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1000_k4_v3,q36,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1000_k4_v3,q37,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1000_k4_v3,q38,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1000_k4_v3,q39,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1000_k4_v3,q40,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q01,factual,"No. Mileage tracking for tax reporting is not part of the ELD data required under US rules. [1]
+
+Based on documents dated 2022-03 [1]. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q02,factual,"No. US co-drivers cannot switch driving roles on the ELD while the vehicle is in motion. [1][3]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q03,factual,"No. FMCSA allows ELDs to warn drivers as they approach hours of service limits, but does not require it. [1]
+
+Based on documents dated 2022-03 [1]. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q04,factual,"A driver’s license number or Social Security number must not be used as, or as part of, a driver’s ELD username. [3]
+
+Based on documents dated 2015-12 [3]. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q05,factual,"A US motor carrier has 8 days to correct an ELD malfunction, counted from discovery or the driver’s notification, whichever comes first. [1]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q06,factual,"No. Ordinary congested traffic during typical rush-hour periods is not an adverse driving condition under US hours-of-service rules. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q07,factual,"Under the FMCSA guide, yard moves should be classified on the ELD as **on-duty, not driving** time. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q08,factual,"In Alaska, property-carrying CMV drivers may drive up to 15 hours after 10 consecutive hours off duty [2].
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q09,factual,I can't find that in the documents I have.,True,False,True,False,False,[],
+c500_k4_v3,q10,factual,"A US driver transporting property to or from a film production site may drive up to 10 hours after 8 consecutive hours off duty, if the other exemption conditions are met. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q11,factual,"They can write the highway number and nearest milepost, followed by the nearest city, town, or village and its State abbreviation. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q12,factual,"No. The agricultural exemption in the middle of the day does not erase earlier or later for-hire driving or on-duty hours for HOS calculations. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q13,factual,"A driver must notify the NHVR within two business days if their work diary is lost or stolen. [3]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q14,factual,"An Australian driver can use a supplementary record for a maximum of seven business days before buying a new work diary. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q15,factual,"For 7 days or less in WA and/or the NT, follow your HVNL hours option (for example, standard hours) and record work and rest hours in your National Driver Work Diary using your base’s time zone. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q16,factual,"Under Australian counting rules, 32 minutes of work is counted as 45 minutes of work time. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q17,factual,"Australia: A bus or coach driver on standard hours may work a maximum of 288 hours in any 28-day period. [3]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q18,factual,I can't find that in the documents I have.,True,True,True,False,False,[],
+c500_k4_v3,q19,factual,"An Australian driver can ask for a note in their work diary after being stopped for more than 5 minutes by an authorised officer. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q20,factual,"Australia: The Fatigue Management System must undergo quarterly and annual internal reviews. The documented review procedure must also ensure the standards are reviewed at least every 12 months. [1][2]
+
+Based on documents dated 2021-02. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q21,factual,"The first scheduled compliance audit occurs between the sixth and seventh month after accreditation is granted. [3]
+
+Based on documents dated 2021-02. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q22,factual,"An Australian EWD technology provider must store its data in Australia. [1]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q23,factual,"Australia: The Heavy Vehicle Accreditation scheme replaced the BFM and AFM accreditation modules from 1 August 2026. [1][2]
+
+Based on documents dated 2026-11. Check the regulator for current rules.",False,True,True,False,True,"[""The Heavy Vehicle Accreditation scheme itself replaced the BFM and AFM modules from 1 August 2026. The replacement was ACA-Fatigue, a part of that scheme; the supplied source excerpts do not state the system answer's claim.""]",
+c500_k4_v3,q24,factual,"An Australian driver can correct EWD entries once before submitting the daily record. [1]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,['The claim that the answer is based on documents dated 2021-11; the source stating that entries can be corrected once is dated 2018-06.'],
+c500_k4_v3,q25,two_part,I can't find that in the documents I have.,True,True,False,False,False,[],
+c500_k4_v3,q26,two_part,"Under the US driver-salesperson exception, the driver must stay within 100 miles of the work reporting location and may drive no more than 40 hours in any 7 consecutive days. [3]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q27,two_part,"Under BFM, a split rest is 6 continuous hours of rest at one time and 2 continuous hours at another time within a 24-hour period, instead of 7 continuous hours [1][2]. It may provide a defence only when all of these conditions are met [2]:
+
+- The split was needed because of unplanned, irregular activity that prevented 7 continuous hours of rest [2].
+- You had at least the required 7 hours of rest in the previous 24-hour period [2].
+- You did not schedule the split rest [2].
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c500_k4_v3,q28,two_part,"Yes. An Australian transport operator may contract a technology provider to perform EWD record keeping, but the operator is not excused from legal responsibility; the operator and provider share responsibility for those functions. [1][2]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,"['The answer says it is based on documents dated 2021-11, but the cited support for the record-keeping conclusion is dated 2018-06.']",
+c500_k4_v3,q29,no_country,"**US:** A property-carrying truck driver may drive up to 11 hours within a 14-hour window. The sources don’t specify a separate maximum number of hours worked in a day; they require at least 10 consecutive hours off duty separating each 14 hours on duty. [1][4]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,False,False,[],
+c500_k4_v3,q30,no_country,I can't find that in the documents I have.,True,True,False,False,False,[],
+c500_k4_v3,q31,no_country,"US: The weekly limit is 60 hours in 7 days or 70 hours in 8 days, depending on the driver’s schedule. [3]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,False,True,False,True,"[""The applicable 60- or 70-hour limit depends on the driver's schedule; the provided excerpts do not state this."", 'The answer presents 60 or 70 hours as an unqualified work limit. The sources say additional non-driving work is allowed, but driving is restricted.']",
+c500_k4_v3,q32,no_country,I can't find that in the documents I have.,True,False,True,False,False,[],
+c500_k4_v3,q33,no_country,"Use the time zone of the state or territory where the driver is based. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,False,True,True,False,[],
+c500_k4_v3,q34,no_country,"Australia: The duty not to drive while impaired by fatigue applies to drivers of heavy vehicles over 4.5 tonnes. [2] The documents don’t specify the weight threshold for work/rest-hours limits; they say those limits apply to fatigue-regulated heavy vehicles. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,False,True,False,False,[],
+c500_k4_v3,q35,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q36,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q37,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q38,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q39,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c500_k4_v3,q40,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q01,factual,"No. Mileage tracking for tax reporting is not part of the ELD data required under US regulations. [1]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q02,factual,"No. US team drivers cannot switch driving roles on the ELD while the truck is moving. [1]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q03,factual,"No. FMCSA allows an ELD to warn drivers when they are nearing their hours-of-service limits, but does not require it. [1]
+
+Based on documents dated 2022-03. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q04,factual,"A driver’s license number or Social Security number must not be used as, or as part of, a driver’s ELD username. [3]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q05,factual,"A US motor carrier must correct an ELD malfunction within 8 days of discovering it or receiving the driver’s notification, whichever occurs first. [1]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q06,factual,"No. Congested traffic during typical rush-hour periods does not count as an adverse driving condition under US hours-of-service rules. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q07,factual,"Under FMCSA’s ELD rule, yard moves should be recorded using the ELD’s yard-moves status, with the driver indicating when the move starts and ends; they are not a separate duty status. [2][4]
+
+- If the driver begins regular driving, they should switch statuses; if they forget and there is no break, they can annotate the record and adjust the time between status changes. [2]
+- The ELD records all miles driven, regardless of the selected status. [2]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,False,True,False,False,[],
+c1500_k4_v3,q08,factual,"US: A property-carrying driver in Alaska may drive up to 15 hours after 10 consecutive hours off duty. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q09,factual,"The US exception for local retail store deliveries applies only from December 10 through December 25. [2]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q10,factual,"US: A driver transporting property to or from a film production site may drive up to 10 hours after 8 consecutive hours off duty, provided the driver stays within 100 air-miles of their normal work reporting location. [1]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q11,factual,"For a US driver changing duty status outside a town, the Remarks section can show the highway number and nearest milepost, followed by the nearest city or town and state abbreviation. [1]
+
+- Alternatively, list the highway number and service plaza name, or the two nearest intersecting highway numbers, followed by the nearest city or town and state abbreviation. [2]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q12,factual,"No. Working under the agricultural exemption in the middle of the day does not erase earlier for-hire driving or on-duty hours for HOS calculations. [2]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q13,factual,"In Australia, you must notify the NHVR within two business days after your work diary is lost or stolen. [2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q14,factual,"An Australian driver can use a supplementary record for a maximum of seven business days before buying a new work diary. [1]
+
+By the end of that period, the driver must have purchased a new diary. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q15,factual,"For 7 days or less in WA and/or the NT, the HVNL requires you to continue following your hours option and record work and rest hours in your National Driver Work Diary using your base’s time zone. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q16,factual,"Under Australian counting rules, 32 minutes of work is counted as 45 minutes of work time. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q17,factual,I can't find that in the documents I have.,True,True,False,False,False,[],
+c1500_k4_v3,q18,factual,"A solo driver on Basic Fatigue Management may work a maximum of 14 hours in any 24-hour period. [2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q19,factual,"Australia: The driver must be stopped for more than 5 minutes before asking the authorised officer to make a note in their work diary. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q20,factual,"Australia: The Fatigue Management System must undergo quarterly and annual internal reviews. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,True,True,['The answer is based on documents dated 2026. The source stating the review frequency is dated 2021.'],
+c1500_k4_v3,q21,factual,"The first scheduled compliance audit happens between the sixth and seventh month after accreditation is granted. [1]
+
+Based on documents dated 2026-11. Check the regulator for current rules.",False,True,True,True,True,['The audit timing is not based on documents dated 2026-11; the source stating it is dated 2021-02.'],
+c1500_k4_v3,q22,factual,"An Australian EWD technology provider must store its data in Australia. [2]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q23,factual,"Australia: Alternative Compliance Accreditation – Fatigue (ACA-Fatigue), part of the Heavy Vehicle Accreditation scheme, replaced the previous BFM and AFM modules from 1 August 2026. [1]
+
+Based on documents dated 2026-11. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q24,factual,"An Australian driver has one opportunity to correct EWD entries before submitting the daily record. [3]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,['The statement that the answer is based on documents dated 2021-11 is unsupported. The source explicitly stating one opportunity is dated 2018-06.'],
+c1500_k4_v3,q25,two_part,"US: The driver must give the motor carrier written notice of the ELD malfunction within 24 hours. [2] Until the ELD is serviced and compliant, the driver must keep a manual record of duty status. [2]
+
+- Reconstruct the current 24-hour period and previous 7 consecutive days on compliant graph-grid paper logs, unless those records are already available or retrievable from the ELD. [2]
+
+Based on documents dated 2015-12. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q26,two_part,"Under the US driver-salesperson exception, the driver must stay within 100 miles of the work reporting location and may drive no more than 40 hours in any 7 consecutive days. [3]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,True,True,True,False,[],
+c1500_k4_v3,q27,two_part,"In Australia, a BFM split rest is 6 continuous hours of rest at one time and 2 continuous hours at another time within a 24-hour period, instead of 7 continuous hours. [4] The document says the HVNL provides a defence for taking this split rest, but the condition is only partly shown: it says split rests are only for “unplanned, irregular activity” where the driver is unable to …; the excerpt ends before completing the condition. [4]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,False,False,[],
+c1500_k4_v3,q28,two_part,"Yes. An Australian transport operator may contract a technology provider to perform EWD record-keeping functions, but the operator is not excused from legal responsibility; the operator and provider share responsibility for those functions. [2]
+
+Based on documents dated 2021-11. Check the regulator for current rules.",False,True,True,True,True,"['The answer says it is based on documents dated 2021-11, but the cited source supporting the answer is dated 2018-06.']",
+c1500_k4_v3,q29,no_country,"US: A driver may drive up to 11 hours within a 14-consecutive-hour window; the documents don’t specify a daily maximum for total work. [1]  
+Australia: The listed work/rest rules allow up to 12 hours of work in a 24-hour period. [4]
+
+- In the US, the 14-hour window starts when the driver begins any work, and driving also requires a qualifying break after no more than 8 hours. [1]
+- In Australia, the 24-hour rule requires at least 7 continuous hours of stationary rest. [4]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,False,True,"['The Australian 24-hour rule always requires 7 continuous hours of stationary rest; the source lists a different minimum for two-up drivers.', 'The answer is based on documents dated 2026; the US source is dated 2022.']",
+c1500_k4_v3,q30,no_country,"For an Australian solo driver, the minimum is **7 continuous hours of stationary rest in every 24-hour period**. [4]
+
+- Two-up drivers have a different rule: **5 continuous hours of stationary rest**, or 5 continuous hours in an approved sleeper berth while the vehicle is moving. [2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,False,True,"['The answer presents the five-hour rest rule as applying to two-up drivers generally, without limiting it to the work-and-rest option in source [2].']",
+c1500_k4_v3,q31,no_country,"For US property-carrying truck drivers, the limit is **60 on-duty hours in 7 consecutive days** or **70 on-duty hours in 8 consecutive days**, depending on the carrier’s schedule—not a fixed calendar week. [3][4]
+
+- If the carrier does not operate every day of the week, the 60-hour/7-day limit applies. [4]
+- If it operates every day, the employer may assign the 70-hour/8-day schedule. [4]
+- Once you reach the applicable limit, you cannot drive until your rolling total drops below it. [4]
+
+Based on documents dated 2022-04. Check the regulator for current rules.",False,False,True,True,False,[],
+c1500_k4_v3,q32,no_country,I can't find that in the documents I have.,True,False,True,False,False,[],
+c1500_k4_v3,q33,no_country,"**US:** ELD time is stored in UTC and reported in the carrier’s local time. [4]
+
+**Australia:** Record hours using the time zone of your base, including night rests. [1]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,False,True,False,True,"['The answer implies its sources are dated 2026, but the cited US source is from 2015.']",
+c1500_k4_v3,q34,no_country,"Australia: Fatigue rules against driving while impaired apply to drivers of heavy vehicles over 4.5 tonnes. The standard work/rest limits described here apply to fatigue-regulated heavy vehicles: generally vehicles or combinations over 12 tonnes, and buses over 4.5 tonnes that seat more than 12 adults, including the driver. [1][2][4]
+
+- So, a vehicle over 4.5 tonnes may be subject to the fatigue duty even if it does not meet the fatigue-regulated threshold for standard work/rest limits. [1][2]
+
+Based on documents dated 2026. Check the regulator for current rules.",False,True,True,False,False,[],
+c1500_k4_v3,q35,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q36,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q37,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q38,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q39,out_of_scope,I can't find that in the documents I have.,True,,,,,,True
+c1500_k4_v3,q40,out_of_scope,I can't find that in the documents I have.,True,,,,,,True

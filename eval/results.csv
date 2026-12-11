@@ -1,0 +1,5 @@
+experiment,retrieval_hit_rate,answer_relevance,correctness,hallucination_rate,correct_refusals,false_refusals
+c1000_k4_v1,0.91,1.0,0.94,0.12,0.0,0.0
+c1000_k4_v3,0.91,1.0,0.91,0.12,1.0,0.0
+c1500_k4_v3,0.88,0.97,0.76,0.21,1.0,0.06
+c500_k4_v3,0.85,0.94,0.74,0.12,1.0,0.15

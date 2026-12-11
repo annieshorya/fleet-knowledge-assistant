@@ -8,7 +8,7 @@ from langchain_openai import ChatOpenAI
 
 from src.ingest import get_vector_store
 
-load_dotenv()
+load_dotenv(override=True)  # .env wins over a stale or empty OPENAI_API_KEY already in the environment
 CHAT_MODEL = "gpt-6-luna"
 
 

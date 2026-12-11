@@ -1,0 +1,50 @@
+version,question,answer
+v1,What must a driver do if their electronic work diary malfunctions?,"If the malfunction stops the EWD from recording work diary entries, the driver must follow the malfunction procedures provided in their training material. The standards also distinguish this from a warning-level failure, which requires repair as soon as practicable."
+v1,What is the maximum driving time after 10 consecutive hours off duty in the US?,"You may drive for a maximum of **11 hours** after 10 consecutive hours off duty, within the applicable **14-hour duty-period window**."
+v1,How long can a driver work before a break?,"It depends on which rules apply:
+
+- **Australian two-up drivers:** After no more than **5½ hours**, the driver must take **15 minutes of continuous rest**.
+- **U.S. property-carrying drivers:** They may not drive after **8 cumulative hours of driving** without a **30-minute break**. This is a driving-time limit, not a limit on all work."
+v1,What records must a driver keep of their work and rest hours?,"The records required depend on the hours option and work you do:
+
+- **If you work under standard hours and do only local work that day:** you don’t have to make a work-diary entry. The record keeper must still record the vehicle registration number and your total hours worked and rested that day, if they don’t already know them.
+- **For other work requiring a work diary:** keep your work and rest hours accurately in the diary and other required work records. You must not record information you know, or ought reasonably to know, is false or misleading.
+
+For standard or exemption hours, the employer is generally the record keeper for an employed driver; a self-employed driver is their own record keeper. (National Driver Work Diary, 2026, pp. 6–7, 32)"
+v1,What does NHVR rule 47B say about tyre pressure telematics?,"The provided excerpts don’t include NHVR rule 47B or any requirements about tyre-pressure telematics, so I can’t say what it requires from this context. The excerpts cover Electronic Work Diary standards."
+v1,Which telematics vendor is best?,"The context doesn’t identify a “best” telematics vendor or compare vendors’ performance. It only summarizes comments on ELD features—such as email, Web services, and Bluetooth—so choosing a vendor would require criteria like cost, coverage, device compatibility, and support."
+v1,"Who must hold an Advanced Fatigue Management accreditation, and how long does it last?","The **heavy vehicle operator** must hold the AFM accreditation to use its approved work and rest hours; drivers operate under that accreditation. It lasts **two years**, unless it is terminated earlier. Existing AFM accreditation can continue until it expires, is cancelled, or the operator transitions to the new scheme."
+v1,"Under standard hours in Australia, how much can a solo driver work in any period of 5 hours 30 minutes?",A solo driver can work a maximum of **5 hours and 15 minutes** in any 5 hours and 30 minutes. They must also take at least **15 minutes of continuous rest** in that period.
+v2,What must a driver do if their electronic work diary malfunctions?,I can't find that in the documents I have.
+v2,What is the maximum driving time after 10 consecutive hours off duty in the US?,You may drive for a maximum of 11 hours during the 14-hour period after 10 consecutive hours off duty. [2]
+v2,How long can a driver work before a break?,"It depends on the rules that apply: under the US rule, a driver needs a 30-minute break before driving beyond 8 cumulative hours without a qualifying interruption. [2] For Australian two-up drivers, the table allows up to 5¼ hours of work in a 5½-hour period, followed by at least 15 continuous minutes of rest. [4]"
+v2,What records must a driver keep of their work and rest hours?,"For local work under standard hours, you don’t have to make a work diary entry. However, the record keeper must record the vehicle registration number(s) and your total hours worked and rested that day if they don’t already know them; they may ask you for this information. [1]
+
+For standard or exemption hours, an employed driver’s employer is the record keeper, while a self-employed driver is their own record keeper. [2] Drivers are responsible for the accuracy of their work records and must not knowingly record false or misleading information. [3]"
+v2,What does NHVR rule 47B say about tyre pressure telematics?,I can't find that in the documents I have.
+v2,Which telematics vendor is best?,I can't find that in the documents I have.
+v2,"Who must hold an Advanced Fatigue Management accreditation, and how long does it last?",I can't find that in the documents I have.
+v2,"Under standard hours in Australia, how much can a solo driver work in any period of 5 hours 30 minutes?",A solo driver can work for a maximum of 5 hours and 15 minutes in any 5 hours and 30 minutes. [1]
+v3,What must a driver do if their electronic work diary malfunctions?,I can't find that in the documents I have.
+v3,What is the maximum driving time after 10 consecutive hours off duty in the US?,"In the US, you may drive a maximum of 11 hours within the 14-hour period after 10 consecutive hours off duty [2]. You also may not drive if more than 8 hours have passed since the end of your last break of at least 30 minutes [2].
+
+Based on documents dated 2022-04. Check the regulator for current rules."
+v3,How long can a driver work before a break?,"US: After more than 8 cumulative hours of driving without a break, a driver must take a consecutive 30-minute interruption in driving status. [2]
+
+Australia: For two-up drivers, the maximum is 5¼ hours of work in any 5½-hour period, followed by at least 15 continuous minutes of rest. [4]
+
+- The Australian table also sets limits of 7½ hours’ work in 8 hours, with 30 minutes’ rest in blocks of 15 continuous minutes, and 10 hours’ work in 11 hours, with 60 minutes’ rest in blocks of 15 continuous minutes. [4]
+
+Based on documents dated 2026. Check the regulator for current rules."
+v3,What records must a driver keep of their work and rest hours?,"Australia: On a day when you do only local work under standard hours, you do not have to make a work diary entry. However, your record keeper may ask for the vehicle registration number and your total hours worked and rested that day. [1]
+
+- For standard or exemption hours, an employed driver’s employer is the record keeper; a self-employed driver is their own record keeper. [2]
+- You are responsible for accurate work records and must not knowingly—or when you reasonably should know—record false or misleading information. [3]
+
+Based on documents dated 2026. Check the regulator for current rules."
+v3,What does NHVR rule 47B say about tyre pressure telematics?,I can't find that in the documents I have.
+v3,Which telematics vendor is best?,I can't find that in the documents I have.
+v3,"Who must hold an Advanced Fatigue Management accreditation, and how long does it last?",I can't find that in the documents I have.
+v3,"Under standard hours in Australia, how much can a solo driver work in any period of 5 hours 30 minutes?","A solo driver may work no more than 5 hours 15 minutes in any 5 hours 30 minutes, with at least 15 continuous minutes of rest. [1]
+
+Based on documents dated 2026. Check the regulator for current rules."
