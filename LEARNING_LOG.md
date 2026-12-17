@@ -30,8 +30,20 @@ After each session: what I did, what broke, what I learned.
 ## 2026-11-30 · Phase 5: RAG chain (notebook 04)
 - **Did:** Ran `ask()` with prompt v1, k = 4, on the five baseline questions. Checked citations against the PDFs and filled in the baseline-vs-RAG table. Average latency 2.9 s per question; the first call took 6.4 s, including setup.
 - **Broke:**
-  - **Wrong country (AU rest break):** all four retrieved chunks were US (FMCSA), yet the model answered "5½ hours", the correct Australian rule, from its own training. Correct, but not grounded.
+  - **Wrong country (AU rest break):** all four retrieved chunks were US (FMCSA), yet the model answered "5½ hours" from its own training. I first logged this as correct. **Correction (11 December):** it was wrong and not grounded. The limit is 5¼ hours of work in any 5½-hour period.
   - **Wrong document (EWD malfunction):** retrieval returned the EWD Standards, which are written for EWD vendors, instead of the EWD Guideline for Drivers, so the answer described what the device must do rather than what the driver should do.
   - **Duplicate chunks:** overlapping chunks from the same page took several of the 4 slots (EWD Standards p.7 three times).
   - **No exact refusal (rule 47B):** v1 correctly said the sources don't cover it, but not in the exact sentence my evaluation matches on.
-- **Learned:** Correct is not the same as grounded. An answer can be right while ignoring its sources, and that's still a hallucination by my definition. v1 has no "use only the sources" rule, which is what v2 adds. Retrieval failures (wrong country, wrong document) can't be fixed by the prompt alone; the jurisdiction filter stretch goal targets the first one.
+- **Learned:** A confident answer can ignore its sources entirely, and that's a hallucination by my definition whether or not it happens to be right. v1 has no "use only the sources" rule, which is what v2 adds. Retrieval failures (wrong country, wrong document) can't be fixed by the prompt alone; the jurisdiction filter stretch goal targets the first one.
+
+## 2026-12-11 · Phases 2–7: fixed documents, prompts, evaluation
+- **Did:** Replaced the 3-page web print of the National Driver Work Diary with the real 36-page PDF, relabelled the AFM document as the web page it is, and rebuilt the index (1,557 chunks). Ran the prompt comparison and the four evaluation experiments. Best setup: 1000-character chunks, k = 4, prompt v3. Claude Code helped write up the notes and findings.
+- **Broke:**
+  - **My own "correct" note was wrong:** the rest-break answer had no source behind it, and the real diary contradicted it.
+  - **My prompt caused the "hallucinations":** all four flagged v3 answers were flagged only for the date footer v3 asks for.
+  - **Wrong Python:** running `jupyter.exe` used the system Python instead of `.venv`, which brought back the fontTools warnings. `python -m nbconvert` from `.venv` fixed it.
+- **Learned:** Check the documents before blaming retrieval, because no setting can find a rule that isn't there. Read the failures, not just the rate: 12% before and after hid two different problems.
+
+## 2026-12-17
+- **Did:** Labelled 20 answers blind and compared them with the judge: 90% agreement on correctness, 75% on hallucination.
+- **Learned:** The judge is too lenient when a question needs both countries and the answer covers one. Most hallucination disagreements were about the date line, so I need to decide whether that line counts as a claim before trusting the hallucination rate.

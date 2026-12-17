@@ -2,37 +2,39 @@
 
 Ask questions about US (FMCSA) and Australian (NHVR) heavy-vehicle rules and get answers that cite the document and page, or a plain refusal when the documents don't cover it.
 
-<!-- ![Screenshot](docs/screenshot.png) -->
+![The app answering a question, with its sources](docs/screenshot.png)
 
 ## The problem
 
-Hours-of-service, logging-device and work-diary rules are spread across long regulatory documents, and the two jurisdictions use different numbers for similar ideas. A plain LLM answers these questions fluently, but it hasn't seen the documents and will invent rules that don't exist. This project retrieves the relevant passages first and makes the model answer only from them.
+Hours-of-service, logging-device and work-diary rules are spread across long regulatory documents, and the two countries use different numbers for similar ideas. A plain LLM answers fluently whether or not it's right. Asked how long an Australian solo driver can work before resting, it said 5½ hours. The limit is 5¼ hours of work in any 5½-hour period. This project finds the relevant passages first and tells the model to answer only from them.
 
 ## Architecture
 
-<!-- ![Architecture](docs/architecture.png) -->
-
-**Indexing (once):** 10 PDFs listed in `data/sources.csv` → `PyPDFLoader` (one Document per page, with title, jurisdiction, date and URL metadata) → `RecursiveCharacterTextSplitter` (1,000 characters, 150 overlap) → `text-embedding-3-small` → ChromaDB collection `fleet_c1000` on disk.
+![Architecture diagram](docs/architecture.png)
 
 **Answering one question:**
-1. The question is embedded with the same embedding model.
-2. Chroma returns the 4 nearest chunks.
-3. Each chunk is numbered `[1]`–`[4]` with its title, jurisdiction, date and page.
-4. The system prompt (`prompts/v3.txt`) plus the numbered sources and the question go to `gpt-6-luna`.
-5. The answer cites `[n]`, which maps back to a document and page — or it returns the exact refusal sentence.
+1. The question is embedded with the same model as the documents (`text-embedding-3-small`).
+2. ChromaDB returns the 4 nearest chunks.
+3. Each chunk is numbered `[1]` to `[4]` with its title, country, date and page.
+4. The instructions (`prompts/v3.txt`), numbered sources and question go to `gpt-6-luna`.
+5. The answer cites `[n]`, which maps back to a document and page, or it returns a fixed refusal sentence.
+
+Answers took 2.6 seconds on average (5 questions, prompt v1).
 
 ## Quick start
 
+Needs Python 3.12 or newer (built on 3.14) and an OpenAI API key.
+
 ```bash
-git clone <this repo>
+git clone https://github.com/annieshorya/fleet-knowledge-assistant.git
 cd fleet-knowledge-assistant
-py -3.12 -m venv .venv
+py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env        # then put your OpenAI API key in .env
+copy .env.example .env
 ```
 
-Download the PDFs listed in `data/sources.csv` into `data/raw/` using the exact file names (they aren't committed — NHVR material is copyright). Then:
+Put your OpenAI API key in `.env`. Then download the PDFs listed in `data/sources.csv` into `data/raw/` using the exact file names. They aren't committed because NHVR material is copyright. One is a Word file to save as PDF, and the AFM page is a web page saved as PDF. Then:
 
 ```bash
 python -m src.ingest
@@ -50,25 +52,40 @@ streamlit run app.py
 | `notebooks/01–06` | Baseline, chunking, embeddings, RAG chain, prompts, evaluation |
 | `eval/` | Test questions, manual labels, results |
 | `app.py` | Streamlit demo |
+| `label_answers.py` | Page for hand-labelling answers to check the judge |
 
 ## Design decisions
 
-- **Chunk size:** _fill in from Phase 7 — compared 500 / 1000 / 1500 on retrieval hit rate._
-- **k = 4:** more chunks raise the chance of including the answer but add noise, cost and latency.
-- **Models:** `gpt-6-luna` for answers (cheapest current model), `gpt-6.1-terra` as judge, `text-embedding-3-small` for embeddings.
-- **Prompts:** see `prompts/README.md`.
+- **Chunk size 1,000 characters, 150 overlap:** beat 500 and 1,500 on both retrieval hit rate and correctness (below).
+- **k = 4:** more chunks raise the chance of including the answer but add noise, cost and latency. I haven't tested other values.
+- **Models:** `gpt-6-luna` answers because it's cheap; a stronger model, `gpt-6.1-terra`, grades it.
+- **Prompt v3:** chosen for reliable refusals and citations. See [prompts/README.md](prompts/README.md).
 
 ## Evaluation
 
-_Fill in after Phase 7: method, the results table from `eval/results.csv`, judge agreement with 20 manual labels, sample-size caveat._
+40 questions: 24 factual, 4 two-part, 6 that don't name a country and 6 the documents don't cover. A stronger model grades each answer against a reference answer and the retrieved sources.
+
+| Setup | Right page retrieved | Correct | Hallucinated | Out-of-scope refused | Wrongly refused |
+|---|---|---|---|---|---|
+| 1,000 chunks, prompt v1 | 91% | 94% | 12% | 0% | 0% |
+| **1,000 chunks, prompt v3** | **91%** | **91%** | **12%** | **100%** | **0%** |
+| 500 chunks, prompt v3 | 85% | 74% | 12% | 100% | 15% |
+| 1,500 chunks, prompt v3 | 88% | 76% | 21% | 100% | 6% |
+
+- **The weak spot is questions that don't name a country.** With the chosen setup, all 28 factual and two-part questions were correct, but only 3 of 6 no-country ones.
+- **The prompt fixed refusals, not hallucinations.** Exact refusals went from 0 of 6 to 6 of 6. The hallucination rate didn't change, and all four v3 cases are one prompt flaw: the "Based on documents dated…" line can give the wrong date.
+- **I checked the judge against 20 answers I labelled blind.** It agreed on correctness for 18 of 20. Both misses were no-country questions answered for one country, which the judge accepted and I didn't, so the correctness figure is a little generous. It agreed on hallucination for 15 of 20, and 4 of the 5 misses were the date line, which the judge counted and I didn't.
+- **Small sample:** one question is about 3 percentage points, so small gaps are noise.
 
 ## Limitations
 
-- Tables in PDFs are extracted as scrambled text.
-- US and Australian chunks can be mixed in one retrieval.
-- Answers are only as current as the document dates.
+- **Tables lose their headings.** Asked how long a driver can work before a break, the app gave the Basic Fatigue Management limit (6 hours) as if it applied to every Australian solo driver.
+- **Some Australian documents may be out of date.** The law changed on 1 August 2026, and several of these documents are from 2018 and 2021.
+- **Four chunks often cover only one country**, so a question that applies to both can get half an answer.
+- **Exact section numbers** such as 395.3(a)(2) are found poorly.
 - Not legal advice.
 
 ## Next steps
 
-_Pick two from: jurisdiction filter, hybrid BM25 + vector search, reranking, prompt-injection test set._
+1. **Search each country separately** when a question doesn't name one. This targets the weakest group in the evaluation.
+2. **Add keyword search (BM25)** alongside embeddings, to find exact section numbers.
