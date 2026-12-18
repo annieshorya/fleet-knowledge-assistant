@@ -1,6 +1,9 @@
 """Streamlit demo. Run from the project root:  streamlit run app.py"""
+import csv
 import re
 import time
+from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -12,6 +15,8 @@ COLLECTION = "fleet_c1000"
 K = 4
 PROMPT_VERSION = "v3"
 
+REFUSAL = "I can't find that in the documents I have."
+FEEDBACK_FILE = Path("eval/feedback.csv")
 COUNTRIES = {"Both": None, "US": "US", "Australia": "AU"}
 EXAMPLES = {  # button label: question asked
     "Lost work diary (Australia)":
@@ -20,12 +25,15 @@ EXAMPLES = {  # button label: question asked
     "Correcting an EWD entry (Australia)": "Can an Australian driver correct an entry in an electronic work diary?",
     "ELD malfunction (US)": "What must a US driver do if their ELD malfunctions?",
 }
+USER_AVATAR = ":material/person:"
+BOT_AVATAR = ":material/local_shipping:"
 
 st.set_page_config(page_title="Fleet Knowledge Assistant", page_icon="🚛", layout="centered")
 
 
 @st.cache_resource  # build the pipeline once, not on every click
-def get_ask():
+def get_ask(code_version):
+    # code_version is src/rag.py's last-modified time, so editing that file rebuilds the pipeline
     return build_rag(collection=COLLECTION, k=K, prompt_version=PROMPT_VERSION)
 
 
@@ -39,54 +47,109 @@ def cited_numbers(answer):
     return {int(n) for group in re.findall(r"\[([\d,\s]+)\]", answer) for n in re.findall(r"\d+", group)}
 
 
-def show_answer(turn):
-    st.markdown(turn["answer"])
-    cited = cited_numbers(turn["answer"])
-    if not turn["sources"]:
+def split_footer(answer):
+    """Separate the "Based on documents dated ..." line from the answer itself."""
+    match = re.search(r"\n*\s*Based on documents dated.*$", answer, flags=re.S)
+    return (answer[:match.start()].strip(), match.group().strip()) if match else (answer.strip(), "")
+
+
+def badge_citations(text):
+    """Show [1] or [1, 3] as small blue badges."""
+    return re.sub(r"\[([\d,\s]+)\]", lambda m: " ".join(f":blue-badge[{n}]" for n in re.findall(r"\d+", m.group(1))), text)
+
+
+def save_feedback(index):
+    turn = st.session_state.history[index]
+    rating = st.session_state.get(f"feedback{index}")
+    if rating is None:
         return
-    label = f"Sources: {len(cited)} cited of {len(turn['sources'])} retrieved" if cited else "Sources retrieved"
-    with st.expander(label, expanded=False):
-        for i, d in enumerate(turn["sources"], start=1):
-            m = d.metadata
-            country = "US" if m["jurisdiction"] == "US" else "Australia"
-            title = f"[{m['title']}]({m['url']})" if m.get("url") else m["title"]
-            used = " · **cited**" if i in cited else ""
-            st.markdown(f"**[{i}]** {title} ({country}), page {m['page'] + 1} · {m['doc_date']}{used}")
-            st.caption(d.page_content[:400].replace("\n", " ") + "…")
-    st.caption(f"{turn['country']} documents · answered in {turn['seconds']:.1f} s")
+    new_file = not FEEDBACK_FILE.exists()
+    with FEEDBACK_FILE.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if new_file:
+            writer.writerow(["time", "country", "question", "answer", "helpful"])
+        writer.writerow([datetime.now().isoformat(timespec="seconds"), turn["country"],
+                         turn["question"], turn["answer"], bool(rating)])
+
+
+def source_line(i, d, cited):
+    m = d.metadata
+    country = "US" if m["jurisdiction"] == "US" else "Australia"
+    title = f"[{m['title']}]({m['url']})" if m.get("url") else m["title"]
+    mark = " :blue-badge[cited]" if i in cited else ""
+    return f":blue-badge[{i}] {title} ({country}), page {m['page'] + 1} · {m['doc_date']}{mark}"
+
+
+def show_answer(turn, index):
+    body, footer = split_footer(turn["answer"])
+    if body.startswith(REFUSAL):
+        st.info(f"{REFUSAL} Try picking a country in the sidebar or rephrasing the question.",
+                icon=":material/search_off:")
+    else:
+        st.markdown(badge_citations(body))
+
+    cited = cited_numbers(body)
+    sources = turn["sources"]
+    if cited and not body.startswith(REFUSAL):
+        st.markdown("**Cited:** " + " · ".join(
+            f"[{sources[i - 1].metadata['title']}]({sources[i - 1].metadata.get('url', '')}) p. {sources[i - 1].metadata['page'] + 1}"
+            for i in sorted(cited) if 0 < i <= len(sources)))
+    with st.expander(f"Read the {len(sources)} retrieved passages", icon=":material/menu_book:"):
+        for i, d in enumerate(sources, start=1):
+            st.markdown(source_line(i, d, cited))
+            st.caption(d.page_content[:500].replace("\n", " ") + "…")
+
+    left, right = st.columns([4, 1], vertical_alignment="center")
+    left.caption(f"{footer + ' · ' if footer else ''}Searched: {turn['country']} · {turn['seconds']:.1f} s")
+    with right:
+        st.feedback("thumbs", key=f"feedback{index}", on_change=save_feedback, args=(index,))
 
 
 def answer(question, country):
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(question)
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=BOT_AVATAR):
         with st.spinner("Searching the documents..."):
             start = time.perf_counter()
-            result = get_ask()(question, jurisdiction=COUNTRIES[country])
+            try:
+                result = get_ask(Path("src/rag.py").stat().st_mtime)(question, jurisdiction=COUNTRIES[country])
+            except Exception as e:  # show a readable message instead of a traceback
+                st.error(f"Couldn't get an answer: {e}\n\nCheck your internet connection and the API key in `.env`.",
+                         icon=":material/error:")
+                return False
             seconds = time.perf_counter() - start
-        turn = {"question": question, "answer": result["answer"], "sources": result["sources"],
-                "country": country, "seconds": seconds}
-        show_answer(turn)
-    st.session_state.history.append(turn)
+    st.session_state.history.append({"question": question, "answer": result["answer"],
+                                     "sources": result["sources"], "country": country, "seconds": seconds})
+    return True
 
 
 # ---------- Sidebar ----------
 with st.sidebar:
-    st.header("🚛 Fleet Knowledge Assistant")
+    st.header("Fleet Knowledge Assistant")
     country = st.segmented_control(
         "Search documents from", list(COUNTRIES), default="Both",
         help="Pick one country to get a complete answer for it. 'Both' may answer for only one.",
     ) or "Both"
+    if country == "Both":
+        st.caption("Tip: if your question is about one country, pick it here.")
 
-    sources = load_sources()
-    with st.expander(f"The {len(sources)} documents it answers from"):
+    sources_df = load_sources()
+    with st.expander(f"The {len(sources_df)} documents it answers from", icon=":material/description:"):
         for code, name in [("US", "US (FMCSA)"), ("AU", "Australia (NHVR)")]:
             st.markdown(f"**{name}**")
-            for r in sources[sources["jurisdiction"] == code].itertuples():
+            for r in sources_df[sources_df["jurisdiction"] == code].itertuples():
                 st.markdown(f"- [{r.title}]({r.url}) · {r.doc_date}")
 
+    with st.expander("How it works", icon=":material/info:"):
+        st.markdown(
+            "1. Your question is matched against 1,557 passages from the documents.\n"
+            "2. The 4 closest passages go to the model with instructions to use only them.\n"
+            "3. Every sentence cites a passage, or it says it can't find the answer.\n\n"
+            "In testing on 40 questions, a grading model marked 91% of answers correct."
+        )
+
     st.divider()
-    if st.button("Clear conversation", use_container_width=True):
+    if st.button("Clear conversation", icon=":material/delete:", use_container_width=True):
         st.session_state.history = []
         st.rerun()
     st.caption("Answers come only from these documents and may be out of date. Not legal advice.")
@@ -97,12 +160,13 @@ st.session_state.setdefault("history", [])
 st.title("Fleet Knowledge Assistant")
 st.markdown("Ask about hours of service, work diaries and electronic logging devices in the **US** and **Australia**. "
             "Every answer cites the document and page it came from.")
+st.caption("10 regulator documents · 298 pages · US (FMCSA) and Australia (NHVR)")
 
-for turn in st.session_state.history:
-    with st.chat_message("user"):
+for i, turn in enumerate(st.session_state.history):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(turn["question"])
-    with st.chat_message("assistant"):
-        show_answer(turn)
+    with st.chat_message("assistant", avatar=BOT_AVATAR):
+        show_answer(turn, i)
 
 picked = None
 if not st.session_state.history:
@@ -114,6 +178,5 @@ if not st.session_state.history:
 
 typed = st.chat_input("Ask a question. Name the country for the best answer.")
 question = typed or picked
-if question:
-    answer(question, country)
+if question and answer(question, country):
     st.rerun()  # redraw from history, so the example buttons disappear after the first question
