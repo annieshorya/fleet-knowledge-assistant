@@ -4,6 +4,8 @@ Ask questions about US (FMCSA) and Australian (NHVR) heavy-vehicle rules and get
 
 ![The app answering a question, with its sources](docs/screenshot.png)
 
+▶️ **[Watch the 90-second demo](docs/demo.mp4)**: cited answers, suggested questions, the question history and a partial refusal.
+
 ## The problem
 
 Hours-of-service, logging-device and work-diary rules are spread across long regulatory documents, and the two countries use different numbers for similar ideas. A plain LLM answers fluently whether or not it's right. Asked how long an Australian solo driver can work before resting, it said 5½ hours. The limit is 5¼ hours of work in any 5½-hour period. This project finds the relevant passages first and tells the model to answer only from them.
