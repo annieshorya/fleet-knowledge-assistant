@@ -28,11 +28,16 @@ def format_docs(docs):
 
 
 def build_rag(collection="fleet_c1000", k=4, prompt_version="v1"):
-    retriever = get_vector_store(collection).as_retriever(search_kwargs={"k": k})
+    store = get_vector_store(collection)
+    retriever = store.as_retriever(search_kwargs={"k": k})
     answer_chain = load_prompt(prompt_version) | ChatOpenAI(model=CHAT_MODEL) | StrOutputParser()
 
-    def ask(question):
-        docs = retriever.invoke(question)
+    def ask(question, jurisdiction=None):
+        """jurisdiction="US" or "AU" searches only that country's documents; None searches all."""
+        if jurisdiction:
+            docs = store.similarity_search(question, k=k, filter={"jurisdiction": jurisdiction})
+        else:
+            docs = retriever.invoke(question)
         context = format_docs(docs)
         answer = answer_chain.invoke({"context": context, "question": question})
         return {"question": question, "answer": answer, "sources": docs, "context": context}

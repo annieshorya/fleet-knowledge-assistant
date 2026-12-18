@@ -41,6 +41,8 @@ python -m src.ingest
 streamlit run app.py
 ```
 
+The app opens at http://localhost:8501. Pick a country in the sidebar, or leave it on Both, then type a question or click an example. Each answer shows which of the retrieved sources it cited.
+
 ## Project layout
 
 | Path | What it is |
@@ -51,7 +53,7 @@ streamlit run app.py
 | `prompts/` | `v1`–`v3` system prompts and change log |
 | `notebooks/01–06` | Baseline, chunking, embeddings, RAG chain, prompts, evaluation |
 | `eval/` | Test questions, manual labels, results |
-| `app.py` | Streamlit demo |
+| `app.py` | Streamlit app: chat, country filter, example questions, cited sources |
 | `label_answers.py` | Page for hand-labelling answers to check the judge |
 
 ## Design decisions
@@ -81,11 +83,11 @@ streamlit run app.py
 
 - **Tables lose their headings.** Asked how long a driver can work before a break, the app gave the Basic Fatigue Management limit (6 hours) as if it applied to every Australian solo driver.
 - **Some Australian documents may be out of date.** The law changed on 1 August 2026, and several of these documents are from 2018 and 2021.
-- **Four chunks often cover only one country**, so a question that applies to both can get half an answer.
+- **Four chunks often cover only one country**, so a question that applies to both can get half an answer. In the app, picking a country in the sidebar avoids this; the evaluation used no filter.
 - **Exact section numbers** such as 395.3(a)(2) are found poorly.
 - Not legal advice.
 
 ## Next steps
 
-1. **Search each country separately** when a question doesn't name one. This targets the weakest group in the evaluation.
+1. **Search each country separately** when a question doesn't name one, and combine the answers. The app's manual country filter is a first step; doing it automatically targets the weakest group in the evaluation.
 2. **Add keyword search (BM25)** alongside embeddings, to find exact section numbers.
