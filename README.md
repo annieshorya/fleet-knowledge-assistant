@@ -41,7 +41,7 @@ python -m src.ingest
 streamlit run app.py
 ```
 
-The app opens at http://localhost:8501. Pick a country in the sidebar, or leave it on Both, then type a question or click an example. Each answer lists the sources it cited, and you can open every retrieved passage. Thumbs up or down saves a rating to `eval/feedback.csv`, which stays on your computer.
+The app opens at http://localhost:8501. Pick a country in the sidebar, or leave it on Both, then type a question or click an example. Each answer lists the sources it cited, and you can open every retrieved passage. After each answer it suggests three more tested questions. The sidebar lists your questions: click one from this conversation to jump to its answer, or ask an earlier one again. Thumbs up or down saves a rating. Questions and ratings are saved in `eval/question_log.csv` and `eval/feedback.csv`, which stay on your computer.
 
 ## Project layout
 
@@ -53,7 +53,7 @@ The app opens at http://localhost:8501. Pick a country in the sidebar, or leave 
 | `prompts/` | `v1`–`v3` system prompts and change log |
 | `notebooks/01–06` | Baseline, chunking, embeddings, RAG chain, prompts, evaluation |
 | `eval/` | Test questions, manual labels, results |
-| `app.py` | Streamlit app: chat, country filter, example questions, cited sources, ratings |
+| `app.py` | Streamlit app: chat, country filter, example questions, cited sources, suggested questions, question history, ratings |
 | `label_answers.py` | Page for hand-labelling answers to check the judge |
 
 ## Design decisions

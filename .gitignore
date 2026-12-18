@@ -8,5 +8,6 @@ __pycache__/
 # Personal planning notes, not part of the project
 Fleet Knowledge Assistant*Plan.pdf
 
-# Ratings from the app (may contain personal questions)
+# Questions and ratings from the app (may contain personal questions)
 eval/feedback.csv
+eval/question_log.csv

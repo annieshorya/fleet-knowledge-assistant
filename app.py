@@ -1,5 +1,6 @@
 """Streamlit demo. Run from the project root:  streamlit run app.py"""
 import csv
+import random
 import re
 import time
 from datetime import datetime
@@ -17,6 +18,7 @@ PROMPT_VERSION = "v3"
 
 REFUSAL = "I can't find that in the documents I have."
 FEEDBACK_FILE = Path("eval/feedback.csv")
+QUESTION_LOG = Path("eval/question_log.csv")  # every question asked, kept between visits (git-ignored)
 COUNTRIES = {"Both": None, "US": "US", "Australia": "AU"}
 EXAMPLES = {  # button label: question asked
     "Lost work diary (Australia)":
@@ -40,6 +42,48 @@ def get_ask(code_version):
 @st.cache_data
 def load_sources():
     return pd.read_csv("data/sources.csv")
+
+
+@st.cache_data
+def load_suggestions():
+    """Tested questions the app answered correctly (factual and two-part, q01-q28), with their country."""
+    q = pd.read_csv("eval/questions.csv")
+    return q[q["type"].isin(["factual", "two_part"])][["question", "jurisdiction"]]
+
+
+def suggest_next(n=3):
+    """Up to n unasked suggestions: mostly the same country as the last question, plus one from the other."""
+    history = st.session_state.history
+    asked = {t["question"] for t in history}
+    pool = load_suggestions()
+    pool = pool[~pool["question"].isin(asked)]
+    last = history[-1]
+    countries = [d.metadata["jurisdiction"] for d in last["sources"]]
+    home = COUNTRIES[last["country"]] or max(set(countries), key=countries.count, default="US")
+    rng = random.Random(len(history))  # same suggestions on every redraw, new ones after each question
+    same = pool[pool["jurisdiction"] == home]["question"].tolist()
+    other = pool[pool["jurisdiction"] != home]["question"].tolist()
+    picks = rng.sample(same, min(n - 1, len(same))) + rng.sample(other, min(1, len(other)))
+    return picks[:n]
+
+
+def read_question_log():
+    if not QUESTION_LOG.exists():
+        return []
+    return pd.read_csv(QUESTION_LOG)["question"].dropna().tolist()
+
+
+def log_question(question, country):
+    new_file = not QUESTION_LOG.exists()
+    with QUESTION_LOG.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if new_file:
+            writer.writerow(["time", "country", "question"])
+        writer.writerow([datetime.now().isoformat(timespec="seconds"), country, question])
+
+
+def short(text, limit=60):
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
 
 
 def cited_numbers(answer):
@@ -120,6 +164,7 @@ def answer(question, country):
             seconds = time.perf_counter() - start
     st.session_state.history.append({"question": question, "answer": result["answer"],
                                      "sources": result["sources"], "country": country, "seconds": seconds})
+    log_question(question, country)
     return True
 
 
@@ -132,6 +177,25 @@ with st.sidebar:
     ) or "Both"
     if country == "Both":
         st.caption("Tip: if your question is about one country, pick it here.")
+
+    st.subheader("Your questions")
+    history = st.session_state.setdefault("history", [])
+    if history:
+        st.caption("This conversation (click to jump to the answer)")
+        st.markdown("\n".join(f"{i}. [{short(t['question'])}](#turn-{i})" for i, t in enumerate(history, start=1)))
+    earlier = list(dict.fromkeys(reversed(read_question_log())))  # newest first, no repeats
+    earlier = [q for q in earlier if q not in {t["question"] for t in history}][:10]
+    if earlier:
+        with st.expander(f"Earlier questions ({len(earlier)})", icon=":material/history:"):
+            st.caption("Click one to ask it again.")
+            for j, q in enumerate(earlier):
+                if st.button(short(q, 70), key=f"earlier{j}", help=q, use_container_width=True):
+                    st.session_state.pending = q
+            if st.button("Forget earlier questions", icon=":material/delete_history:", key="forget"):
+                QUESTION_LOG.unlink(missing_ok=True)
+                st.rerun()
+    if not history and not earlier:
+        st.caption("Questions you ask will be listed here.")
 
     sources_df = load_sources()
     with st.expander(f"The {len(sources_df)} documents it answers from", icon=":material/description:"):
@@ -163,13 +227,22 @@ st.markdown("Ask about hours of service, work diaries and electronic logging dev
 st.caption("10 regulator documents · 298 pages · US (FMCSA) and Australia (NHVR)")
 
 for i, turn in enumerate(st.session_state.history):
+    st.markdown(f'<div id="turn-{i + 1}"></div>', unsafe_allow_html=True)  # target for the sidebar links
     with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(turn["question"])
     with st.chat_message("assistant", avatar=BOT_AVATAR):
         show_answer(turn, i)
 
-picked = None
-if not st.session_state.history:
+picked = st.session_state.pop("pending", None)
+if st.session_state.history:
+    suggestions = suggest_next()
+    if suggestions:
+        st.markdown("##### You could also ask")
+        for i, q in enumerate(suggestions):
+            if st.button(q, key=f"next{len(st.session_state.history)}_{i}", icon=":material/arrow_forward:",
+                         use_container_width=True):
+                picked = q
+else:
     st.markdown("##### Try one of these")
     cols = st.columns(2)
     for i, (label, q) in enumerate(EXAMPLES.items()):
